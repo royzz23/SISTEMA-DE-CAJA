@@ -1,0 +1,13 @@
+{
+  "name": "actividad/caja",
+  "require": {
+    "php": ">=8.2",
+    "ext-pdo_mysql": "*", "ext-mbstring": "*"
+  },
+  "autoload": {
+    "classmap": [
+      "src/"
+    ]
+  }
+}
+

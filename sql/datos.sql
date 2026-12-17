@@ -1,0 +1,12 @@
+SET NAMES utf8mb4;
+START TRANSACTION;
+INSERT INTO tiendas VALUES (1,'Centro'),(2,'Terminal');
+SET @clave='$2y$12$5s8s/TGuVea5CSkZ1xlh3.HolbHkjoYQEUHfru9XZVQ/OGkUTnnQi';
+INSERT INTO cuentas VALUES (1,'ana',@clave,'Ana'),(2,'luis',@clave,'Luis'),(3,'elena',@clave,'Elena'),(4,'rosa',@clave,'Rosa'),(5,'omar',@clave,'Omar'),(6,'maria',@clave,'María');
+INSERT INTO permisos VALUES (1,1,'Cajero'),(2,1,'Jefe de tienda'),(3,2,'Jefe de tienda'),(4,1,'Auditoría'),(4,2,'Auditoría'),(5,2,'Cajero'),(6,2,'Auditoría');
+INSERT INTO turnos VALUES ('T-16',1,1,'2026-12-16',10000,'En revisión',1),('T-17',2,5,'2026-12-16',5000,'Abierto',0);
+INSERT INTO movimientos VALUES ('B001','0001','T-16','Venta','Efectivo',42000),('B001','0002','T-16','Venta','Tarjeta',24500),('R001','0001','T-16','Retiro','Efectivo',8000),('NC01','0001','T-16','Devolución','Efectivo',1500),('B002','0001','T-17','Venta','Tarjeta',3000);
+INSERT INTO arqueos VALUES ('T-16',1,42300,'2026-12-16 17:00:00');
+INSERT INTO lineas VALUES ('T-16',1,10000,4),('T-16',1,2000,1),('T-16',1,100,3);
+INSERT INTO historial(turno,version,accion,motivo,actor,instante) VALUES ('T-16',1,'Envío','',1,'2026-12-16 17:00:00');
+COMMIT;
